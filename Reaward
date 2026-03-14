@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Your $750 Reward Eligibility</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom, #0f5132, #198754);
+    color:white;
+    text-align:center;
+}
+
+.header{
+    padding:20px;
+    background:#063b24;
+}
+
+.header img{
+    width:80px;
+    vertical-align:middle;
+}
+
+.container{
+    padding:50px 20px;
+    animation: fadeIn 1.5s ease-in;
+}
+
+h1{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.reward{
+    font-size:70px;
+    font-weight:bold;
+    color:#ff3b3b;
+    animation: pulse 2s infinite;
+}
+
+p{
+    font-size:18px;
+    margin:15px 0;
+}
+
+.button{
+    display:inline-block;
+    background:#ff7a00;
+    color:white;
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    text-decoration:none;
+    margin-top:20px;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+.button:hover{
+    background:#e56a00;
+}
+
+.footer{
+    background:#063b24;
+    padding:20px;
+    margin-top:40px;
+    font-size:14px;
+}
+
+.timer-box{
+    background:rgba(255,255,255,0.2);
+    display:inline-block;
+    padding:15px 25px;
+    border-radius:8px;
+    font-size:24px;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+@keyframes pulse{
+    0% { transform: scale(1);}
+    50% { transform: scale(1.1);}
+    100% { transform: scale(1);}
+}
+
+@keyframes fadeIn{
+    0% {opacity:0;}
+    100% {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg" alt="USA Flag">
+    <h2>Exclusive Reward Program</h2>
+</div>
+
+<div class="container">
+    <h1>You May Qualify for a</h1>
+    <div class="reward">$750</div>
+    <p>Complete a short survey to check your eligibility</p>
+
+    <div class="timer-box" id="countdown">05:00</div>
+
+    <a href="YOUR_CPA_LINK" class="button">Check Eligibility</a>
+</div>
+
+<div class="footer">
+    <p>© 2026 Reward Program</p>
+    <p>Privacy Policy | Terms | Contact</p>
+</div>
+
+<!-- Timer Script -->
+<script>
+let time = 300; // 5 minutes in seconds
+let countdown = document.getElementById('countdown');
+
+function updateTimer(){
+    let minutes = Math.floor(time/60);
+    let seconds = time % 60;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    countdown.innerHTML = minutes + ":" + seconds;
+    if(time <= 0){
+        clearInterval(timerInterval);
+    }
+    time--;
+}
+
+let timerInterval = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
